@@ -19,6 +19,8 @@ function init(){
       "。最新净值 "+(( (D.nav.nav||[]).slice(-1)[0])||1).toFixed(4)+" ≈ "+(((m.initial_total*((D.nav.nav||[]).slice(-1)[0]||1))/1e4).toFixed(2))+" 万。";
   }
   $("updated").textContent = m.updated_at||"—";
+  const sv=(m.strategy_version?`策略口径：${m.strategy_version}（${fdate(m.strategy_switch_date||"")}起生效）`:"");
+  if(sv) $("subtitle").textContent += " · "+sv;
   renderKPI();
   renderSignal();
   renderNav();
