@@ -8,6 +8,11 @@ body{margin:0;background:var(--bg);color:var(--txt);
   font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5}
 header{display:flex;justify-content:space-between;align-items:flex-end;
   padding:22px 28px 14px;border-bottom:1px solid var(--line)}
+/* 顶部公告：一行 */
+.announce{background:linear-gradient(90deg,rgba(230,181,102,.18),rgba(230,181,102,.06));
+  border-bottom:1px solid rgba(230,181,102,.38);color:var(--gold);
+  font-size:13px;line-height:1.5;padding:9px 28px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
 h1{margin:0;font-size:20px;letter-spacing:.5px}
 .brand .sub{color:var(--mut);font-size:12px}
 .updated{color:var(--mut);font-size:12px}
