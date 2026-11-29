@@ -218,7 +218,12 @@ function renderSignal(){
     if(!add.length&&!rm.length) html+="<span class='hint'>本期持仓无变化</span>";
   }else if(role==="rebalance"){
     g.className="signal rebalance";
-    html=`<b>🔄 调仓日（${fdate(si.today)}）</b>：今日收盘完成换仓，今日收益仍按上一期篮子计，新组合自下一交易日起生效。`;
+    const add=(si.pending?.added||[]), rm=(si.pending?.removed||[]), nm=(si.pending?.names||{});
+    const lbl=c=>((nm[c]?nm[c]+" ":"")+c);
+    html=`<b>🔄 调仓日（${fdate(si.today)}）</b>：今日收盘完成换仓，今日收益仍按上一期篮子计，新组合自下一交易日起生效。<br>`;
+    html+= add.length? add.map(c=>`<span class="chip add">调入 ${lbl(c)}</span>`).join(""):"";
+    html+= rm.length? rm.map(c=>`<span class="chip del">调出 ${lbl(c)}</span>`).join(""):"";
+    if(!add.length&&!rm.length) html+="<span class='hint'>本期持仓无变化</span>";
   }else{
     g.className="signal";
     html=`<span style="color:var(--mut)">常规交易日（${fdate(si.today)}）</span>：净值按当前生效篮子（${si.current_month||"—"} 期）计算，下次调仓日 ${fdate(si.next_rebalance)}。`;
