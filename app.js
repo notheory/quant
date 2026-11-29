@@ -21,6 +21,12 @@ function init(){
   $("updated").textContent = m.updated_at||"—";
   const sv=(m.strategy_version?`策略口径：${m.strategy_version}（${fdate(m.strategy_switch_date||"")}起生效）`:"");
   if(sv) $("subtitle").textContent += " · "+sv;
+  // 顶部公告（config.ANNOUNCEMENT；置空即隐藏）
+  const an=$("announce");
+  if(an){
+    const t=(m.announcement||"").trim();
+    if(t){ an.textContent=t; an.style.display=""; } else { an.style.display="none"; }
+  }
   renderKPI();
   renderSignal();
   renderNav();
